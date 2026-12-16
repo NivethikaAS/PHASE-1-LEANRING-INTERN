@@ -1,7 +1,20 @@
-<!DOCTYPE html>
-<html>
+{% extends 'base.html' %}
+{% block content %}
     <h1>About Us</h1>
     <p>Learn more about our company and our mission.</p>
     <p>Name: {{ name }}</p>
     <p>Age: {{ age }}</p>
-</html>
+    {% if name=='nive' %}
+         <p>my name is nive</p>
+    {% elif name=='dhanu' %}
+          <p>my name is dhanu</p>
+    {% else %}
+          <p>my name is not nive or dhanu</p>
+    {% endif %}
+
+    <ul>
+        {% for num in courses %}
+            <li>{{num}}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -10,11 +10,16 @@ def about_function():
     print(request.args)       
     name=request.args.get('name')
     age=request.args.get('age')
-    return render_template('about.html', name=name, age=age)
+    courses=["python","java","c++"]
+    return render_template('about.html', name=name, age=age,courses=courses)
 
 @app.route('/contact/<int:number>')
 def contact_function(number):
     return render_template('contact.html', number=number)
+
+@app.route('/home')
+def home_function():
+    return render_template('home.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
