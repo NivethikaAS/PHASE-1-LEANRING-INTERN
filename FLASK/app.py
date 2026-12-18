@@ -4,7 +4,7 @@ app=Flask(__name__)
 @app.route('/')
 def hello_world():
     number=10
-    return render_template('home.html',number=number)
+    return render_template('home.html',number=number,name="Nivaethika")
 
 @app.route('/about')
 def about_function():

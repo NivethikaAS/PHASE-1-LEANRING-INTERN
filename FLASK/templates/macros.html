@@ -1,0 +1,10 @@
+{%  macro hello(name) %}
+   <h1>Hello, {{ name }}!</h1>
+{% endmacro %}
+
+{% macro input_field(name, type=text, placeholder='') %}
+    <label for="">{{ name | title }} </label>
+    <input type="{{ type }}" name="{{ name }}" placeholder="{{ placeholder }}">
+    <br>
+{% endmacro %}
+

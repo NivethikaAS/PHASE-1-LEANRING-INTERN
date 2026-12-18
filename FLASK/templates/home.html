@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
-
+{% import 'macros.html' as ele %}
 {% block content %}
 {% include 'includecontent.html' %}
     <h1>Welcome to the Flask Home Page</h1>
-    {{ number | half }}</p>
+    <h1> {{ ele.hello(name)}}</h1>
+    <p> {{ ele.input_field('Username')}}</p>
+    <p> {{ ele.input_field('Email', type='email', placeholder='Enter your email') }}</p>
 {% endblock %}
       
