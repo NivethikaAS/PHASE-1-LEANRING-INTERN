@@ -3,7 +3,8 @@ app=Flask(__name__)
 
 @app.route('/')
 def hello_world():
-    return render_template('home.html')
+    number=10
+    return render_template('home.html',number=number)
 
 @app.route('/about')
 def about_function():
@@ -20,6 +21,10 @@ def contact_function(number):
 @app.route('/home')
 def home_function():
     return render_template('home.html')
+
+@app.template_filter('half')
+def half_fil(n):
+    return n/2
 
 if __name__ == '__main__':
     app.run(debug=True)
