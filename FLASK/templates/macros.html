@@ -8,3 +8,13 @@
     <br>
 {% endmacro %}
 
+{% macro card(name, role) %}
+    <div class="card">
+        <h3>{{ name }}</h3>
+        <p>{{ role }}</p>
+    </div>
+
+    <div>
+        {{caller()}}
+    </div>
+{% endmacro %}

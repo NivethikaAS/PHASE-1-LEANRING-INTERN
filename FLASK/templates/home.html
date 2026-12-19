@@ -6,5 +6,27 @@
     <h1> {{ ele.hello(name)}}</h1>
     <p> {{ ele.input_field('Username')}}</p>
     <p> {{ ele.input_field('Email', type='email', placeholder='Enter your email') }}</p>
+    <section class="card" style="max-width: 320px">
+  <img src="..." class="card-img-top" alt="...">
+  <div class="card-body">
+    <h4 class="card-title">Card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn-solid theme-primary">Go somewhere</a>
+  </div>
+</section>
+    {% call ele.card('john','developer') %}
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+    {% endcall %}
+
+    {% call ele.card('nivi','developer') %}
+    <ul>
+        <li>python</li>
+        <li>Flask</li>
+    </ul>
+    {% endcall %}
 {% endblock %}
       
