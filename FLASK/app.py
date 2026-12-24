@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 from models import db, Details
 from flask_migrate import Migrate
 
@@ -24,8 +24,33 @@ def add_details():
         new_details=Details(name=name, age=age, email=email)
         db.session.add(new_details)
         db.session.commit()
+        return redirect(url_for('list_details'))
 
     return render_template('details_add.html')
+
+@app.route('/details/list')
+def list_details():
+    details=Details.query.all()
+    return render_template('details_list.html', details=details)
+
+@app.route('/details/edit/<int:id>', methods=['GET','POST'])
+def edit_details(id):
+    data=Details.query.get(id)
+    if request.method=='POST':
+        data.name=request.form['name']
+        data.age=request.form['age']
+        data.email=request.form['email']
+        db.session.commit()
+        return redirect(url_for('list_details'))
+    return render_template('details_edit.html',details=data)
+
+@app.route('/details/delete/<int:id>', methods=['GET','POST'])
+def delete_details(id):
+    data=Details.query.get(id)
+    
+    db.session.delete(data)
+    db.session.commit()
+    return redirect(url_for('list_details'))
 
 if __name__ == '__main__':
     app.run(debug=True)

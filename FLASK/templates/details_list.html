@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="d-flex justify-content-end my-3">
+        <a href="{{ url_for('add_details') }}">
+        <button class="btn btn-primary">Add Details</button>
+    </a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detail in details %}
+            <tr>
+                <td>{{ detail.name }}</td>
+                <td>{{ detail.age }}</td>
+                <td>{{ detail.email }}</td>
+                <td> <a href="{{ url_for('edit_details', id=detail.id) }}"><button class="btn btn-warning btn-sm">Edit</button></a>
+                </td>
+                <td> <a href="{{ url_for('delete_details', id=detail.id) }}"><button class="btn btn-danger btn-sm">Delete</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
