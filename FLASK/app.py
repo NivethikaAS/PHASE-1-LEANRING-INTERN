@@ -44,7 +44,7 @@ def edit_details(id):
         return redirect(url_for('list_details'))
     return render_template('details_edit.html',details=data)
 
-@app.route('/details/delete/<int:id>', methods=['GET','POST'])
+@app.route('/details/delete/<int:id>', methods=['GET','DELETE'])
 def delete_details(id):
     data=Details.query.get(id)
     
